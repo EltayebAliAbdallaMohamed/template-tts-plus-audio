@@ -6,6 +6,8 @@ let navIndices = [];
 let navPos = 0;
 let isSpeaking = false;
 let isScrambled = false;
+let autoPlayTimeout = null;
+const AUTO_PLAY_DELAY_MS = 60 * 1000;
 const speakEnglishBtn = document.getElementById("speakEnglish");
 const speakArabicBtn = document.getElementById("speakArabic");
 const speakSelectionBtn = document.getElementById("speakSelection");
@@ -112,7 +114,32 @@ function stopSpeakingState() {
   updateSpeakingUI();
 }
 
+function cancelScheduledAutoPlay() {
+  if (autoPlayTimeout !== null) {
+    clearTimeout(autoPlayTimeout);
+    autoPlayTimeout = null;
+  }
+}
+
+function scheduleEnglishSpeech() {
+  cancelScheduledAutoPlay();
+  const scheduledIndex = currentAudioIndex;
+
+  autoPlayTimeout = setTimeout(function () {
+    autoPlayTimeout = null;
+
+    // Ignore stale timers if the user moved again or disabled Auto Play.
+    if (!autoPlayCheckbox.checked || currentAudioIndex !== scheduledIndex) return;
+
+    const sentence = Sentences[scheduledIndex];
+    if (sentence && sentence.english && sentence.english.trim()) {
+      speakText(sentence.english, "en-US");
+    }
+  }, AUTO_PLAY_DELAY_MS);
+}
+
 function speakText(text, language) {
+  cancelScheduledAutoPlay();
   const cleanedText = cleanSpeechText(text);
   if (!cleanedText) {
     stopSpeakingState();
@@ -137,6 +164,7 @@ function speakText(text, language) {
 }
 
 async function loadData(fileName) {
+  cancelScheduledAutoPlay();
   console.log("Loading JSON file:", fileName, "Page URL:", location.href);
   try {
     const response = await fetch(fileName, { cache: "no-store" });
@@ -171,6 +199,7 @@ async function loadData(fileName) {
 
 jsonFileSelect.addEventListener("change", function () {
   if (this.value) {
+    cancelScheduledAutoPlay();
     speechSynthesis.cancel();
     stopSpeakingState();
     usePlayListCheckbox.checked = false;
@@ -381,8 +410,17 @@ speakSelectionBtn.addEventListener("click", function () {
 });
 
 stopBtn.addEventListener("click", function () {
+  cancelScheduledAutoPlay();
   speechSynthesis.cancel();
   stopSpeakingState();
+});
+
+autoPlayCheckbox.addEventListener("change", function () {
+  if (!this.checked) {
+    cancelScheduledAutoPlay();
+    speechSynthesis.cancel();
+    stopSpeakingState();
+  }
 });
 
 function updateButtonState() {
@@ -461,33 +499,8 @@ function scrollToTop() {
   document.querySelector("main").scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function playAudioOrSpeak() {
-  const s = Sentences[currentAudioIndex];
-
-  if (!s.audio || s.audio.trim() === "") {
-    const text = cleanSpeechText(s.english || s.arabic || "");
-    if (!text) return;
-
-    const tts = new SpeechSynthesisUtterance(text);
-    tts.lang = detectLanguage(text);
-    tts.rate = 0.9;
-    tts.onstart = function () {
-      isSpeaking = true;
-      updateSpeakingUI();
-    };
-    tts.onend = stopSpeakingState;
-    tts.onerror = stopSpeakingState;
-
-    speechSynthesis.cancel();
-    stopSpeakingState();
-    speechSynthesis.speak(tts);
-    return;
-  }
-
-  audio.play().catch(function () {});
-}
-
 function nextSentence() {
+  cancelScheduledAutoPlay();
   speechSynthesis.cancel();
   stopSpeakingState();
 
@@ -498,12 +511,13 @@ function nextSentence() {
     scrollToTop();
 
     if (autoPlayCheckbox.checked) {
-      playAudioOrSpeak();
+      scheduleEnglishSpeech();
     }
   }
 }
 
 function prevSentence() {
+  cancelScheduledAutoPlay();
   speechSynthesis.cancel();
   stopSpeakingState();
 
@@ -514,7 +528,7 @@ function prevSentence() {
     scrollToTop();
 
     if (autoPlayCheckbox.checked) {
-      playAudioOrSpeak();
+      scheduleEnglishSpeech();
     }
   }
 }
