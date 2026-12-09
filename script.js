@@ -138,6 +138,26 @@ function scheduleEnglishSpeech() {
   }, AUTO_PLAY_DELAY_MS);
 }
 
+// Begin both parts of Auto Play for the current clip: play its audio now, then
+// speak its English text after the configured 60-second delay.
+function startAutoPlayForCurrentSentence() {
+  if (!autoPlayCheckbox.checked) return;
+
+  const sentence = Sentences[currentAudioIndex];
+  if (!sentence) return;
+
+  if (sentence.audio) {
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function (error) {
+        console.warn("Auto Play could not start the audio. Press Play on the audio player to allow playback.", error);
+      });
+    }
+  }
+
+  scheduleEnglishSpeech();
+}
+
 function speakText(text, language) {
   cancelScheduledAutoPlay();
   const cleanedText = cleanSpeechText(text);
@@ -191,6 +211,7 @@ async function loadData(fileName) {
     }
     buildDefaultNav();
     displayData();
+    if (autoPlayCheckbox.checked) startAutoPlayForCurrentSentence();
   } catch (error) {
     console.error("Error loading JSON file:", error);
     alert("Failed to load lesson data. See console for details.\n\n" + error.message);
@@ -201,6 +222,7 @@ jsonFileSelect.addEventListener("change", function () {
   if (this.value) {
     cancelScheduledAutoPlay();
     speechSynthesis.cancel();
+    audio.pause();
     stopSpeakingState();
     usePlayListCheckbox.checked = false;
     playList.value = "";
@@ -368,11 +390,13 @@ function enablePlaylistMode() {
   const currentInList = navIndices.indexOf(currentAudioIndex);
   navPos = currentInList >= 0 ? currentInList : 0;
   displayData();
+  if (autoPlayCheckbox.checked) startAutoPlayForCurrentSentence();
 }
 
 function disablePlaylistMode() {
   buildDefaultNav();
   displayData();
+  if (autoPlayCheckbox.checked) startAutoPlayForCurrentSentence();
 }
 
 usePlayListCheckbox.addEventListener("change", function () {
@@ -416,8 +440,11 @@ stopBtn.addEventListener("click", function () {
 });
 
 autoPlayCheckbox.addEventListener("change", function () {
-  if (!this.checked) {
+  if (this.checked) {
+    startAutoPlayForCurrentSentence();
+  } else {
     cancelScheduledAutoPlay();
+    audio.pause();
     speechSynthesis.cancel();
     stopSpeakingState();
   }
@@ -502,6 +529,7 @@ function scrollToTop() {
 function nextSentence() {
   cancelScheduledAutoPlay();
   speechSynthesis.cancel();
+  audio.pause();
   stopSpeakingState();
 
   if (navPos < navIndices.length - 1) {
@@ -510,15 +538,14 @@ function nextSentence() {
     resetDetails();
     scrollToTop();
 
-    if (autoPlayCheckbox.checked) {
-      scheduleEnglishSpeech();
-    }
+    if (autoPlayCheckbox.checked) startAutoPlayForCurrentSentence();
   }
 }
 
 function prevSentence() {
   cancelScheduledAutoPlay();
   speechSynthesis.cancel();
+  audio.pause();
   stopSpeakingState();
 
   if (navPos > 0) {
@@ -527,9 +554,7 @@ function prevSentence() {
     resetDetails();
     scrollToTop();
 
-    if (autoPlayCheckbox.checked) {
-      scheduleEnglishSpeech();
-    }
+    if (autoPlayCheckbox.checked) startAutoPlayForCurrentSentence();
   }
 }
 
@@ -561,6 +586,8 @@ document.getElementById("search").addEventListener("click", function () {
     navPos = idx;
     displayData();
   }
+
+  if (autoPlayCheckbox.checked) startAutoPlayForCurrentSentence();
 });
 
 audioIndexInput.addEventListener("keydown", function (e) {
