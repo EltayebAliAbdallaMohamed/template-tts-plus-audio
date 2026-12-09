@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 105</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        button {
+            margin: 5px;
+        }
+        #audioFileName {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <a href="index.html">Q SKILLS INTRO - Home </a>
+    </div>
+    <div>
+        <p>Page 105 - Objective: Listening comprehension questions.</p>
+        <p>Listen and answer the questions.</p>
+    </div>
+    <h3>Listen and answer the questions</h3>
+    <audio id="audioPlayer" controls>
+        Your browser does not support the audio element.
+    </audio>
+    
+    <br>
+    <button id="prevButton" disabled>Previous</button>
+    <button id="playButton">Play</button>
+    <button id="nextButton" disabled>Next</button>
+    
+    <p id="audioFileName"></p>
+
+    <div>
+        <details>
+            <summary>How many days a week does John work?</summary>
+            <p>Five.</p>
+            <p>Six.</p>
+            <p>Seven.</p>
+        </details>       
+
+    </div>
+    <div>
+        <details>
+            <summary>How often does John excercise?</summary>
+            <p>Everyday.</p>
+            <p>Twice a week.</p>
+            <p>Never.</p>
+        </details>       
+
+    </div>
+    <div>
+        <details>
+            <summary>How often does Kareem go to the gym?</summary>
+            <p>Three times a week.</p>
+            <p>Twice a week.</p>
+            <p>Everyday.</p>
+        </details>       
+
+    </div>
+    <div>
+        <details>
+            <summary>How many days a week does John work?</summary>
+            <p>Five.</p>
+            <p>Six.</p>
+            <p>Seven.</p>
+        </details>       
+
+    </div>
+    <div>
+        <details>
+            <summary>How often does Kareem go running?</summary>
+            <p>Five.</p>
+            <p>Six.</p>
+            <p>Seven.</p>
+        </details>       
+
+    </div>
+    <div>
+        <details>
+            <summary>How often does John drink coffee with his meals?</summary>
+            <p>Sometimes.</p>
+            <p>Always.</p>
+            <p>Usually.</p>
+        </details>       
+
+    </div>
+    <div>
+        <p>
+            How many times a week do you exercise?
+        </p>
+        <p>
+            How often do eat fast food?
+        </p>
+        <p>
+            How often do you eat vegetables?
+        </p>
+        <p>
+            How often do you drink tea?
+        </p>
+        <p>
+            How many hours a week do you work?
+        </p>
+        <p>
+            How often do you eat caviar?
+        </p>
+        <p>
+            How many days a week do you go to school?
+        </p>
+        <p>
+            How often do you drink coffee?
+        </p>
+    </div>
+    
+    
+    
+    
+    
+        
+        
+
+
+
+
+
+
+         
+    
+        </div>
+
+
+
+    
+
+    </div>
+
+
+
+
+
+
+    <script>
+        let utterance = new SpeechSynthesisUtterance();
+        let isSpeaking = false;
+
+        document.addEventListener('keydown', (event) => {
+            const selectedTxt = window.getSelection().toString();
+
+            if (event.key === 's') {
+                if (selectedTxt) {
+                    utterance.text = selectedTxt;
+                    speechSynthesis.speak(utterance);
+                    isSpeaking = true;
+                } else {
+                    alert('Select some text.');
+                }
+            } else if (event.key === 'p' && isSpeaking) {
+                speechSynthesis.pause();
+                isSpeaking = false;
+            } else if (event.key === 'r' && !isSpeaking) {
+                speechSynthesis.resume();
+                isSpeaking = true;
+            } else if (event.key === 'x') { // 'x' to stop completely
+                speechSynthesis.cancel();
+                isSpeaking = false;
+            }
+        });
+
+        const audioFiles = [
+        'Q3eSE_LS0_U06_04_ListeningSkill_ActivityA.mp3',
+        'John, how are you doing.mp3',    
+        'Hi, Kareem.mp3',    
+        'I am not doing very well.mp3',
+        'I am always tired these days.mp3',
+        'I can not sleep.mp3',
+        'John, that is terrible.mp3',    
+        'What is going on.mp3',  
+           
+            'Well, I have a lot of stress at work.mp3',
+          
+            'I wok every day.mp3',
+            'I do not get a day off.mp3',
+            'That is too much.mp3',
+            'How often do you exercise.mp3',
+            'I never exercise.mp3',
+            'I just do not have time.mp3',
+            'How about you.mp3',
+            
+            
+            'How often do you exercise.mp3',
+            'Me.mp3',
+            
+          
+            'I exercise six days a week.mp3',
+            
+            
+           
+            'Really.mp3',
+            'That is wonderful.mp3',
+            'Do you go to a gym.mp3',
+            'Sometimes.mp3',
+            'I exercise at a gym three times a week.mp3',
+            'But I also like to go running and play tennis.mp3',
+            'How often do you go running.mp3',
+            'I go running twice a week.mp3',
+            'It is fun.mp3',
+            'I usually go to the park near my house.mp3',
+            'So.mp3',
+            'Are you eating well.mp3',
+            'Not really.mp3',
+            'I usually eat fast food for lunch.mp3',
+            'And I always drink coffee with my meals.mp3',
+            'Oh, John you should make some changes in your life.mp3',
+            'Try to do just one thing differently.mp3',
+            'For example.mp3',
+            'Maybe you can exercise three times a week.mp3',
+            
+            'That is good advice.mp3',
+            'Thanks, Kareem.mp3',
+            'page 102audio/social.mp3',
+            
+            /*
+          
+            
+           
+           
+            
+            'page 102audio/extremely.mp3',
+            'page 102audio/energy.mp3',
+            'page 102audio/reduce.mp3',
+
+            'page 102audio/Why is stress a big problem these days.mp3',
+
+
+
+            'page 102audio/Why is stress a big problem these days.mp3',
+            'page 102audio/After work you should go for a walk in a park or around the neighborhood.mp3',
+            'page 102audio/People should eat a lot of fruit and vegetables.mp3',
+            'page 102audio/People have social time with friends.mp3',
+            'page 102audio/After work you should go for a walk in a park or around the neighborhood.mp3',
+
+            
+            'page 102audio/People should eat a lot of fruit and vegetables.mp3',
+            'page 102audio/What are some other ways to reduce stress.mp3',
+            'page 102audio/We all have some stress.mp3',
+            'page 102audio/Stress can make people gain weight.mp3',
+            'page 102audio/advice.mp3',
+            'page 102audio/How can we manage our stress.mp3',
+            'page 102audio/diet.mp3',
+            'page 102audio/serious.mp3',
+            'page 102audio/You should exercise.mp3',
+
+           
+            'page 102audio/run down.mp3',
+            'page 102audio/manage.mp3',
+            'page 102audio/energy.mp3',
+            'page 102audio/reduce.mp3',
+            'page 102audio/reduce.mp3',
+            'page 102audio/reduce.mp3',
+            'page 102audio/reduce.mp3',
+            */
+
+            
+
+            
+            
+
+
+
+
+        
+            
+            
+            
+            
+            
+            
+            
+           
+            
+        ];
+
+        // Mapping of audio files to speakers
+        const speakers = {
+            'Q3eSE_LS0_U06_04_ListeningSkill_ActivityA.mp3' : 'Kareem',
+        'John, how are you doing.mp3' :'Kareem',   
+        'Hi, Kareem.mp3' :'John',
+        'I am not doing very well.mp3' :'John',
+        'I am always tired these days.mp3' :'John',
+        'I can not sleep.mp3' :'John',
+        'John, that is terrible.mp3' : 'Kareem',  
+        'What is going on.mp3'  : 'Kareem',
+           
+            'Well, I have a lot of stress at work.mp3':'John',
+          
+            'I wok every day.mp3':'John',
+            'I do not get a day off.mp3' :'John',
+            'That is too much.mp3' : 'Kareem',
+            'How often do you exercise.mp3': 'Kareem gggg',
+            'I never exercise.mp3'  :'John',
+            'I just do not have time.mp3'  :'John',
+            'How about you.mp3': 'John',
+            
+        
+            
+            'How often do you exercise.mp3': 'John',
+            'Me.mp3': 'Kareem',
+            
+          
+            'I exercise six days a week.mp3' : 'Kareem',
+            
+            
+           
+            'Really.mp3': 'John',
+            'That is wonderful.mp3' : 'John',
+            'Do you go to a gym.mp3': 'John',
+            'Sometimes.mp3' :'Kareem',
+            'I exercise at a gym three times a week.mp3' :'John',
+            'But I also like to go running and play tennis.mp3' :'John',
+            'How often do you go running.mp3' :'John',
+            'I go running twice a week.mp3' :'Kareem',
+            'It is fun.mp3' :'Kareem',
+            'I usually go to the park near my house.mp3' :'Kareem',
+            'So.mp3' :'Kareem',
+            'Are you eating well.mp3':'Kareem',
+            'Not really.mp3' :'John',
+            'I usually eat fast food for lunch.mp3' :'John',
+            'And I always drink coffee with my meals.mp3' :'John',
+            'Oh, John you should make some changes in your life.mp3' :'John',
+            'Try to do just one thing differently.mp3': 'John',
+            'For example.mp3': 'John',
+            'Maybe you can exercise three times a week.mp3' : 'John',
+            
+            'That is good advice.mp3' : 'John',
+            'Thanks, Kareem.mp3' : 'John',
+               
+        
+            
+        };
+
+        const audioPlayer = document.getElementById('audioPlayer');
+        const audioFileName = document.getElementById('audioFileName');
+        let currentTrack = 0;
+
+        function playAudio(index) {
+            if (index >= 0 && index < audioFiles.length) {
+                currentTrack = index;
+                audioPlayer.src = audioFiles[currentTrack];
+                audioPlayer.play();
+                
+                // Get the current audio file and corresponding speaker
+                const currentAudioFile = audioFiles[currentTrack];
+                const speakerName = speakers[currentAudioFile] || 'Unknown Speaker'; // Fallback if not found
+                const fileName = currentAudioFile.split('/').pop().split('.')[0]; // Get filename without extension
+
+                // Update the display with the speaker's name and filename
+                audioFileName.textContent = `${speakerName} : ${fileName}`; 
+                
+                updateButtonStates();
+            }
+        }
+
+        function updateButtonStates() {
+            document.getElementById('prevButton').disabled = currentTrack === 0;
+            document.getElementById('nextButton').disabled = currentTrack === audioFiles.length - 1;
+            document.getElementById('playButton').textContent = 'Pause / Play'; // Change button text to Pause
+        }
+
+        audioPlayer.addEventListener('ended', () => {
+            audioPlayer.pause(); // Pause the audio when it ends
+            audioPlayer.currentTime = 0; // Reset time
+            updateButtonStates(); // Update button states
+        });
+
+        document.getElementById('playButton').addEventListener('click', () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play(); // Resume playback
+                document.getElementById('playButton').textContent = 'Pause';
+            } else {
+                audioPlayer.pause(); // Pause playback
+                document.getElementById('playButton').textContent = 'Play'; // Change button text to Play
+            }
+        });
+
+        document.getElementById('nextButton').addEventListener('click', () => {
+            if (currentTrack < audioFiles.length - 1) {
+                playAudio(currentTrack + 1);
+            }
+        });
+
+        document.getElementById('prevButton').addEventListener('click', () => {
+            if (currentTrack > 0) {
+                playAudio(currentTrack - 1);
+            }
+        });
+
+        // Initialize the player with the first audio file
+        playAudio(currentTrack);
+    </script>
+</body>
+</html>
